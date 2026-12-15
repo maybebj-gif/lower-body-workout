@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d1b1e">
+<title>下半身跟練 第3版・選一套</title>
+<style>
+:root{--bg:#0d1b1e;--panel:#16292d;--ink:#f3f6f4;--mute:#9fb3b0;--acc:#ffb547;--go:#3ccf91}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 -apple-system,"PingFang TC","Noto Sans TC",sans-serif}
+main{max-width:900px;margin:0 auto;padding:24px 16px 40px}
+h1{font-size:clamp(26px,6vw,44px);margin:0 0 4px}
+p.sub{color:var(--mute);margin:0 0 18px}
+.sets{display:grid;gap:14px}
+a.set{display:block;text-decoration:none;color:var(--ink);background:var(--panel);border:3px solid transparent;border-radius:18px;padding:16px 20px}
+a.set b{display:block;font-size:clamp(24px,5vw,40px);color:var(--acc);line-height:1.2}
+a.set span{color:var(--mute)}
+a.set.next{border-color:var(--go)}
+a.set.next b::after{content:"　← 輪到這套";font-size:.55em;color:var(--go)}
+a.set:focus,a.set:hover{outline:none;border-color:#fff;background:#21393e}
+.off{opacity:.45;pointer-events:none}
+small{display:block;color:var(--mute);margin-top:18px}
+</style>
+</head>
+<body>
+<main>
+<h1>下半身跟練・選一套</h1>
+<p class="sub">三套輪流做，綠框是照順序輪到的那套。用遙控器上下鍵選，按確定開始。</p>
+<div class="sets" id="sets">
+<a class="set" data-k="a" href="a/"><b>A 套</b><span>12 段・約 27 分鐘・前踢上踢、直腿抬高、橋式、蚌式、坐姿伸膝、墊腳尖</span></a>
+<a class="set off" aria-disabled="true"><b>B 套</b><span>準備中</span></a>
+<a class="set off" aria-disabled="true"><b>C 套</b><span>準備中</span></a>
+</div>
+<small>每段開始前都會先預告下一個動作，影片靜音示範，倒數完從頭跟著做。</small>
+</main>
+<script>
+{
+const links = [...document.querySelectorAll('a.set:not(.off)')];
+let last = null;
+try { last = localStorage.getItem('lbw_last'); } catch (e) {}
+let next = links[0];
+if (last) { const i = links.findIndex(a => a.dataset.k === last); if (i >= 0) next = links[(i + 1) % links.length]; }
+if (next) { next.classList.add('next'); next.focus(); }
+links.forEach(a => a.addEventListener('click', () => { try { localStorage.setItem('lbw_last', a.dataset.k); } catch (e) {} }));
+document.addEventListener('keydown', e => {
+  const i = links.indexOf(document.activeElement);
+  if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { links[(i + 1 + links.length) % links.length].focus(); e.preventDefault(); }
+  if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { links[(i - 1 + links.length) % links.length].focus(); e.preventDefault(); }
+});
+}
+</script>
+</body>
+</html>
