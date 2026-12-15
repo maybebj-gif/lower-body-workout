@@ -5,3 +5,7 @@
 - 影片用 YouTube 官方嵌入播放，沒有下載任何影片。
 - 段落清單（影片、秒數、動作、姿勢）寫在 index.html 裡的 SEG 陣列。
 - 網址加上 `?test=1` 是快速測試模式，每段只播最後幾秒。
+
+## 網址
+- 主網址（固定不變，打開就是最新版的選套頁）：https://maybebj-gif.github.io/lower-body-workout/
+- 第1版：v1/　第2版：v2/　第3版：v3/（A、B、C 三套）
