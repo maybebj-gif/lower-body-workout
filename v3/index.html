@@ -4,12 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0d1b1e">
-<title>下半身跟練 第3版・選一套</title>
+<title>跟練・選一套</title>
 <style>
 :root{--bg:#0d1b1e;--panel:#16292d;--ink:#f3f6f4;--mute:#9fb3b0;--acc:#ffb547;--go:#3ccf91}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 -apple-system,"PingFang TC","Noto Sans TC",sans-serif}
 main{max-width:900px;margin:0 auto;padding:24px 16px 40px}
+h2{font-size:clamp(20px,4.5vw,30px);margin:26px 0 2px}
+h2 + p.sub{margin-bottom:12px}
 h1{font-size:clamp(26px,6vw,44px);margin:0 0 4px}
 p.sub{color:var(--mute);margin:0 0 18px}
 .sets{display:grid;gap:14px}
@@ -25,12 +27,28 @@ small{display:block;color:var(--mute);margin-top:18px}
 </head>
 <body>
 <main>
-<h1>下半身跟練・選一套</h1>
-<p class="sub">三套輪流做，綠框是照順序輪到的那套。用遙控器上下鍵選，按確定開始。</p>
-<div class="sets" id="sets">
+<h1>跟練・選一套</h1>
+<p class="sub">同一階段的三套輪流做，綠框是照順序輪到的那套。用遙控器上下鍵選，按確定開始。</p>
+<h2>第一階段</h2>
+<p class="sub">入門，下半身為主</p>
+<div class="sets" data-g="1">
 <a class="set" data-k="a" href="a/"><b>A 套</b><span>12 段・約 27 分鐘・前踢上踢、直腿抬高、橋式、蚌式、坐姿伸膝、墊腳尖</span></a>
 <a class="set" data-k="b" href="b/"><b>B 套</b><span>12 段・約 26 分鐘・扶椅抬膝、側開膝、剪刀腳、側躺腳踏車、蚌殼、彩虹開髖、扶椅平衡</span></a>
 <a class="set" data-k="c" href="c/"><b>C 套</b><span>11 段・約 24 分鐘・墊腳尖踢腿、直腿彩虹、側躺直腿側抬、蚌殼、彩虹開髖、扶椅側抬</span></a>
+</div>
+<h2>第二階段</h2>
+<p class="sub">比第一階段多一點：每段比較長、休息比較短（同姿勢 10 秒、換姿勢 20 秒）</p>
+<div class="sets" data-g="2">
+<a class="set" data-k="d" href="d/"><b>D 套・臀部力量</b><span>9 段・約 24 分鐘・各種橋式、單腳抬臀、側躺蛤蜊開合、直腿側抬</span></a>
+<a class="set" data-k="e" href="e/"><b>E 套・扶椅站姿</b><span>10 段・約 26 分鐘・扶椅墊腳尖、臀後推淺蹲（膝蓋微彎）、直腿前抬側抬後抬</span></a>
+<a class="set" data-k="f" href="f/"><b>F 套・核心加腿</b><span>9 段・約 25 分鐘・捲腹、死蟲式、腳踏車捲腹、單腳臀橋</span></a>
+</div>
+<h2>第三階段</h2>
+<p class="sub">加彈力帶和上半身，G 套要準備短彈力帶，H 套要彈力帶和兩瓶水</p>
+<div class="sets" data-g="3">
+<a class="set" data-k="g" href="g/"><b>G 套・彈力帶下半身</b><span>11 段・約 23 分鐘・彈力帶臀橋、單腳臀推、側躺蚌殼、直腿側抬</span></a>
+<a class="set" data-k="h" href="h/"><b>H 套・上半身加核心</b><span>10 段・約 25 分鐘・坐姿肩背、彈力帶手臂、水瓶小重量、躺姿捲腹</span></a>
+<a class="set" data-k="i" href="i/"><b>I 套・全身低衝擊</b><span>11 段・約 24 分鐘・全程站著踏步、出拳、手臂畫圓，不跳</span></a>
 </div>
 <small>每段開始前都會先預告下一個動作，影片靜音示範，倒數完從頭跟著做。</small>
 <p class="old"><small>舊版：<a href="../v1/">第1版</a>・<a href="../v2/">第2版</a></small></p>
@@ -40,8 +58,12 @@ small{display:block;color:var(--mute);margin-top:18px}
 const links = [...document.querySelectorAll('a.set:not(.off)')];
 let last = null;
 try { last = localStorage.getItem('lbw_last'); } catch (e) {}
+const lastLink = links.find(a => a.dataset.k === last);
 let next = links[0];
-if (last) { const i = links.findIndex(a => a.dataset.k === last); if (i >= 0) next = links[(i + 1) % links.length]; }
+if (lastLink) {
+  const group = links.filter(a => a.parentElement === lastLink.parentElement);
+  next = group[(group.indexOf(lastLink) + 1) % group.length];
+}
 if (next) { next.classList.add('next'); next.focus(); }
 links.forEach(a => a.addEventListener('click', () => { try { localStorage.setItem('lbw_last', a.dataset.k); } catch (e) {} }));
 document.addEventListener('keydown', e => {
